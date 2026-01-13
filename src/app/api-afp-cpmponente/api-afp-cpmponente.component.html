@@ -1,0 +1,60 @@
+<h2>{{ Title }}</h2>
+
+<div>
+  <label>AFP:</label>
+  <select [(ngModel)]="afpSeleccionada">
+    <option value="">Seleccione AFP</option>
+    <option *ngFor="let afp of listaAFPs" [value]="afp">
+      {{ afp | titlecase }}
+    </option>
+  </select>
+</div>
+
+<div>
+  <label>Fondo:</label>
+  <select [(ngModel)]="fondoSeleccionado">
+    <option value="">Seleccione Fondo</option>
+    <option *ngFor="let fondo of listaFondos" [value]="fondo">
+      Fondo {{ fondo }}
+    </option>
+  </select>
+</div>
+
+<div>
+  <label>Fecha Inicio:</label>
+  <input type="date" [(ngModel)]="fechaInicial">
+</div>
+
+<div>
+  <label>Fecha Fin:</label>
+  <input type="date" [(ngModel)]="fechaFinal">
+</div>
+
+<br>
+
+<button (click)="consultarAPI()">Consultar</button>
+
+<hr>
+
+<table border="1" *ngIf="resultados.length > 0">
+  <thead>
+    <tr>
+      <th>AFP</th>
+      <th>Fondo</th>
+      <th>Fecha</th>
+      <th>Valor Cuota</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of resultados">
+      <td>{{ item.afp }}</td>
+      <td>{{ item.fondo }}</td>
+      <td>{{ item.fecha }}</td>
+      <td>{{ item.valorCuota }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="resultados.length === 0 && consultado">
+  No hay resultados.
+</p>

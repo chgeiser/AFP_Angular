@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://www.quetalmiafp.cl",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}
